@@ -20,7 +20,7 @@ def create_app():
         title = str(data.get("title", "")).strip()
         if not title:
             return{"error": "title is required"}, 400
-        todo = {"id": counter["next_id"], "title": title, "done": False}
+        todo = {"id": counter["next_id"], "title": title, "done": True}
         counter["next_id"] += 1
         todos.append(todo)
         return todo, 201
