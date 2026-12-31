@@ -27,9 +27,9 @@ jobs:
         run: docker build -t todo-app .
       - name: Smoke test the container
         run: |
-        docker run -d -p 8000:8000 --name todo todo-app
-        sleep 5
-        curl --fail http://localhost:8000/health
+         docker run -d -p 8000:8000 --name todo todo-app
+         sleep 5
+         curl --fail http://localhost:8000/health
  publish:
     needs: build
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
